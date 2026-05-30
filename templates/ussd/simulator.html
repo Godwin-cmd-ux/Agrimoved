@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>USSD Simulator</h1><form method="post"><label>USSD text<input name="text" value="{{ text }}" placeholder="Example: 1"></label><button>Send</button></form>{% if response %}<pre class="ussd-response">{{ response }}</pre>{% endif %}{% endblock %}

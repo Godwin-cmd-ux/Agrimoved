@@ -1,0 +1,1 @@
+{% extends 'buyer/base_buyer.html' %}{% block dashboard_content %}<h1>Transactions</h1><table><tr><th>Reference</th><th>Amount</th><th>Status</th></tr>{% for tx in transactions %}<tr><td>{{ tx.mpesa_reference }}</td><td>{{ tx.amount_tzs }}</td><td>{{ tx.status }}</td></tr>{% endfor %}</table>{% endblock %}

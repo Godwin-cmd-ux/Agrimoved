@@ -1,0 +1,1 @@
+console.info('Farmer dashboard loaded');

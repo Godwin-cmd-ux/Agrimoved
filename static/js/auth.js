@@ -1,0 +1,1 @@
+document.addEventListener('submit',event=>{const form=event.target;if(form.matches('.auth-card form')){localStorage.setItem('lastAuthAction',new Date().toISOString())}});

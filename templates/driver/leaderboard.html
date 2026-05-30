@@ -1,0 +1,1 @@
+{% extends 'driver/base_driver.html' %}{% block dashboard_content %}<h1>Leaderboard</h1><table><tr><th>Driver</th><th>Rating</th><th>Deliveries</th></tr>{% for driver in drivers %}<tr><td>{{ driver.name }}</td><td>{{ driver.rating }}</td><td>{{ driver.total_deliveries }}</td></tr>{% endfor %}</table>{% endblock %}

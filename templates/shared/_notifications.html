@@ -1,0 +1,4 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<section class="toasts">{% for category, message in messages %}<div class="toast {{ category }}">{{ message }}</div>{% endfor %}</section>{% endif %}
+{% endwith %}
+{% if notifications %}<section class="card compact"><strong>Notifications</strong>{% for note in notifications %}<p>{{ note.message }}</p>{% endfor %}</section>{% endif %}

@@ -1,0 +1,1 @@
+{% extends 'buyer/base_buyer.html' %}{% block dashboard_content %}<h1>Verified Seller Marketplace</h1>{% for offer in offers %}<article class="card"><strong>{{ offer.crop_name }}</strong> demand in {{ offer.location }} at {{ offer.offered_price }} TZS/kg</article>{% endfor %}{% endblock %}

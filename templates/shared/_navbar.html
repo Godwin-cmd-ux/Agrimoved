@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <a class="brand" href="{{ url_for('index') }}">AgriMove AI</a>
+  <button class="nav-toggle" data-nav-toggle>Menu</button>
+  <div class="nav-links" data-nav-links>
+    <a href="{{ url_for('market.prices') }}">Market Prices</a>
+    <a href="{{ url_for('transport.shamba_connect') }}">Transport</a>
+    <a href="{{ url_for('storage_public.hifadhi_yangu') }}">Storage</a>
+    <a href="{{ url_for('ussd.simulator') }}">USSD</a>
+    <button class="ghost" data-lang-toggle>SW/EN</button>
+    <button class="ghost" data-theme-toggle>Dark</button>
+    {% if current_user_id %}
+      <a href="/{{ current_role.replace('_', '-') }}">Dashboard</a>
+      <form method="post" action="{{ url_for('auth.logout') }}"><button>Logout</button></form>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Login</a>
+      <a class="button" href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+  </div>
+</nav>

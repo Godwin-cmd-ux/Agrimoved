@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Market Insights</h1><p>Rising-demand crops are highlighted for harvest and sales planning.</p>{% for price in prices[:20] %}<article class="card"><strong>{{ price.crop_name }}</strong> in {{ price.region }}: {{ price.trend }} demand {{ price.demand_level }}</article>{% endfor %}{% endblock %}
