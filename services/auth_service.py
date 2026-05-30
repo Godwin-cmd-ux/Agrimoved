@@ -10,7 +10,17 @@ from utils.validators import is_valid_phone, normalize_phone
 class AuthUser(UserMixin):
     """Small Flask-Login adapter over a sqlite user row."""
     def __init__(self, row):
-        self.row=row; self.id=str(row['id']); self.phone=row['phone']; self.role=row['role']; self.is_active=bool(row['is_active'])
+        self.row = row
+        self.id = str(row['id'])
+        self.phone = row['phone']
+        self.role = row['role']
+        self._is_active = bool(row['is_active'])
+
+    @property
+    def is_active(self):
+        """Return whether Flask-Login should treat the account as active."""
+        return self._is_active
+
 def load_user_by_id(user_id: str):
     """Load a user row for Flask-Login."""
     return user.get_by_id(user_id)
