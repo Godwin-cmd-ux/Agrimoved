@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 import secrets
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 from flask import current_app, request, session
 
@@ -19,9 +19,17 @@ class AuthError(ValueError):
     """Raised when authentication fails."""
 
 
+def _now():
+    """Return a timezone-aware UTC datetime."""
+    return datetime.now(UTC)
+
+
 def _parse_time(value):
     """Parse stored timestamps defensively."""
-    return datetime.fromisoformat(value) if value else None
+    if not value:
+        return None
+    parsed = datetime.fromisoformat(value)
+    return parsed.replace(tzinfo=UTC) if parsed.tzinfo is None else parsed
 
 
 def _profile_name(data):
@@ -79,7 +87,7 @@ def _locked_until(phone):
     if not attempt:
         return None
     locked_until = _parse_time(attempt["locked_until"])
-    if locked_until and locked_until > datetime.utcnow():
+    if locked_until and locked_until > _now():
         return locked_until
     return None
 
@@ -94,7 +102,7 @@ def _record_failed_login(phone):
     failed_count = (attempt["failed_count"] if attempt else 0) + 1
     locked_until = None
     if failed_count >= 5:
-        locked_until = (datetime.utcnow() + timedelta(minutes=15)).isoformat()
+        locked_until = (_now() + timedelta(minutes=15)).isoformat()
     db.execute(
         """
         INSERT INTO login_attempts
@@ -139,7 +147,7 @@ def create_session(user_row):
     session.clear()
     session.permanent = True
     token = secrets.token_urlsafe(32)
-    expires_at = datetime.utcnow() + current_app.permanent_session_lifetime
+    expires_at = _now() + current_app.permanent_session_lifetime
     db = get_db()
     db.execute(
         """
@@ -182,7 +190,7 @@ def validate_current_session():
         return False
     last_seen = _parse_time(session.get("last_seen"))
     timeout = timedelta(minutes=current_app.config["SESSION_TIMEOUT_MINUTES"])
-    if last_seen and datetime.utcnow() - last_seen > timeout:
+    if last_seen and _now() - last_seen > timeout:
         destroy_session()
         return False
     row = get_db().execute(
@@ -190,7 +198,7 @@ def validate_current_session():
         SELECT * FROM user_sessions
         WHERE user_id = ? AND session_token = ? AND expires_at > ?
         """,
-        (user_id, token, datetime.utcnow().isoformat()),
+        (user_id, token, _now().isoformat()),
     ).fetchone()
     if row is None:
         session.clear()
@@ -211,7 +219,7 @@ def request_password_reset(phone):
     if user_row is None:
         return None
     code = f"{random.randint(100000, 999999)}"
-    expires_at = (datetime.utcnow() + timedelta(minutes=15)).isoformat()
+    expires_at = (_now() + timedelta(minutes=15)).isoformat()
     db = get_db()
     db.execute(
         """

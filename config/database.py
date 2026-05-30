@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime
+from datetime import UTC, datetime
 
 from flask import current_app, g
 
 
 def utcnow() -> str:
     """Return a UTC timestamp formatted for SQLite storage."""
-    return datetime.utcnow().replace(microsecond=0).isoformat()
+    return datetime.now(UTC).replace(microsecond=0).isoformat()
 
 
 def get_db() -> sqlite3.Connection:
