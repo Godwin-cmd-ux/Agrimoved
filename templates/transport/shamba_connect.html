@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Shamba Connect</h1><p>Open transport jobs connect farmers to verified drivers.</p>{% for r in requests %}<article class="card"><h3>{{ r.goods_type }} from {{ r.pickup_location }}</h3><p>Destination: {{ r.destination }} | Quantity: {{ r.quantity }}</p></article>{% else %}<p>No open jobs right now.</p>{% endfor %}{% endblock %}

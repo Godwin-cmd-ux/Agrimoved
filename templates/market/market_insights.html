@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Market Insights</h1><div class="grid two">{% for i in insights %}<article class="card"><h3>{{ i.crop_name }}</h3><p>Average TZS {{ '%.0f'|format(i.average_price) }}/kg across {{ i.markets }} markets.</p></article>{% endfor %}</div>{% endblock %}

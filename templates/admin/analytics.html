@@ -1,0 +1,1 @@
+{% extends 'admin/base_admin.html' %}{% block dashboard_content %}<h1>Analytics</h1><canvas id="requestChart" height="100"></canvas><canvas id="priceChart" height="100"></canvas><pre>{{ analytics|tojson(indent=2) }}</pre>{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

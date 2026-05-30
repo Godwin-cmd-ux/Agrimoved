@@ -1,0 +1,1 @@
+{% extends 'buyer/base_buyer.html' %}{% block dashboard_content %}<h1>Verified Sellers Marketplace</h1><p>Accepted offers become escrow-ready transactions with verified sellers.</p>{% for offer in offers %}<article class="card"><strong>{{ offer.crop_name }}</strong> demand in {{ offer.location }} by {{ offer.company_name }}</article>{% endfor %}{% endblock %}
